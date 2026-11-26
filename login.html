@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — TravelPro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">✈</div>
+        TravelPro
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="tours.html">Туры</a>
+        <a href="register.html" class="btn-nav">Регистрация</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="form-container">
+      <h1 class="form-title">Вход в систему</h1>
+      <p class="form-subtitle">Войдите, чтобы управлять бронированиями и заявками</p>
+
+      <div id="loginError" class="alert alert-error hidden">
+        Неверный логин или пароль. Проверьте данные и попробуйте снова.
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="login">Логин <span class="required">*</span></label>
+          <input type="text" id="login" name="login" class="form-control" 
+            placeholder="Ваш логин" required minlength="6"
+            pattern="[A-Za-z0-9]{6,}" autocomplete="username">
+          <div class="form-hint">Латиница и цифры, не менее 6 символов</div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Пароль <span class="required">*</span></label>
+          <input type="password" id="password" name="password" class="form-control" 
+            placeholder="••••••••" required minlength="8" autocomplete="current-password">
+          <div class="form-hint">Не менее 8 символов</div>
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="remember" name="remember">
+          <label for="remember">Запомнить меня</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Войти</button>
+      </form>
+
+      <div class="form-footer">
+        Нет аккаунта? <a href="register.html">Зарегистрироваться</a>
+      </div>
+
+      <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border); font-size:0.85rem; color:var(--text-muted);">
+        <strong>Тестовые аккаунты:</strong><br>
+        Клиент: <code>client01</code> / <code>password123</code><br>
+        Менеджер: <code>manager1</code> / <code>password123</code><br>
+        Админ: <code>admin</code> / <code>password123</code>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="border:none; padding-top:0;">
+      © 2026 TravelPro. Учебный проект.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const login = document.getElementById('login').value.trim();
+      const password = document.getElementById('password').value;
+
+      // Простая проверка (в реальном проекте — сервер)
+      const users = {
+        'client01': { pass: 'password123', role: 'client', redirect: 'tours.html' },
+        'manager1': { pass: 'password123', role: 'manager', redirect: 'manager.html' },
+        'admin': { pass: 'password123', role: 'admin', redirect: 'admin.html' }
+      };
+
+      if (users[login] && users[login].pass === password) {
+        localStorage.setItem('user', JSON.stringify({ login, role: users[login].role }));
+        window.location.href = users[login].redirect;
+      } else {
+        document.getElementById('loginError').classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

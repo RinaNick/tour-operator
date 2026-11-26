@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Формирование заявки — TravelPro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">✈</div>
+        TravelPro
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="tours.html">Туры</a>
+        <a href="booking.html" class="active">Бронирование</a>
+        <a href="login.html">Вход</a>
+        <a href="register.html" class="btn-nav">Регистрация</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <h1 class="page-title">Формирование заявки на тур</h1>
+
+    <div class="form-container wide">
+      <div id="bookingSuccess" class="alert alert-success hidden">
+        Заявка успешно отправлена! Менеджер свяжется с вами в ближайшее время. Номер заявки: <strong id="appNumber"></strong>
+      </div>
+
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="tourSelect">Выберите турпакет <span class="required">*</span></label>
+          <select id="tourSelect" name="tour" class="form-control" required>
+            <option value="">— Выберите тур —</option>
+            <option value="1">Мальдивы — Райский отдых (от 189 000 ₽)</option>
+            <option value="2">Алтай — Горный треккинг (от 45 000 ₽)</option>
+            <option value="3">Стамбул + Каппадокия (от 78 000 ₽)</option>
+            <option value="4">Рим — Вечный город (от 92 000 ₽)</option>
+            <option value="5">Хургада — All Inclusive (от 65 000 ₽)</option>
+            <option value="6">Тбилиси и Казбеги (от 52 000 ₽)</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="participants">Количество участников <span class="required">*</span></label>
+            <input type="number" id="participants" name="participants" class="form-control" 
+              min="1" max="20" value="2" required>
+          </div>
+
+          <div class="form-group">
+            <label for="departureDate">Дата выезда <span class="required">*</span></label>
+            <input type="date" id="departureDate" name="departureDate" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="accommodation">Предпочтения по размещению</label>
+          <select id="accommodation" name="accommodation" class="form-control">
+            <option value="standard">Стандартный номер</option>
+            <option value="comfort">Комфорт / Полулюкс</option>
+            <option value="suite">Люкс</option>
+            <option value="villa">Вилла / Бунгало</option>
+            <option value="any">Без предпочтений</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Способ оплаты <span class="required">*</span></label>
+          <div style="display:flex; flex-direction:column; gap:0.5rem; margin-top:0.5rem;">
+            <label class="form-check" style="margin:0;">
+              <input type="radio" name="payment" value="card" required checked>
+              Банковская карта
+            </label>
+
+            <label class="form-check" style="margin:0;">
+              <input type="radio" name="payment" value="cash">
+              Наличный расчёт
+            </label>
+
+            <label class="form-check" style="margin:0;">
+              <input type="radio" name="payment" value="transfer">
+              Перевод по реквизитам
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="comment">Комментарий / пожелания</label>
+          <textarea id="comment" name="comment" class="form-control" rows="3" 
+                    placeholder="Особые пожелания, аллергии, детские кресла и т.д."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="contactPhone">Контактный телефон <span class="required">*</span></label>
+          <input type="tel" id="contactPhone" name="contactPhone" class="form-control" 
+            placeholder="8(999)123-45-67" required
+            pattern="8\(\d{3}\)\d{3}-\d{2}-\d{2}">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="border:none; padding-top:0;">
+      © 2026 TravelPro. Учебный проект.
+    </div>
+  </footer>
+
+  <script>
+    // Подстановка тура из URL
+    const params = new URLSearchParams(window.location.search);
+    const tourId = params.get('tour');
+    if (tourId) {
+      document.getElementById('tourSelect').value = tourId;
+    }
+
+    // Минимальная дата — завтра
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('departureDate').min = tomorrow.toISOString().split('T')[0];
+
+    // Маска телефона
+    document.getElementById('contactPhone').addEventListener('input', function(e) {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.startsWith('8')) v = v.substring(0, 11);
+      else if (v.startsWith('7')) v = '8' + v.substring(1, 11);
+      else if (v.length > 0) v = '8' + v;
+      
+      let formatted = '';
+      if (v.length > 0) formatted = '8';
+      if (v.length > 1) formatted += '(' + v.substring(1, 4);
+      if (v.length >= 4) formatted += ')';
+      if (v.length > 4) formatted += v.substring(4, 7);
+      if (v.length > 7) formatted += '-' + v.substring(7, 9);
+      if (v.length > 9) formatted += '-' + v.substring(9, 11);
+      e.target.value = formatted;
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Генерация номера заявки
+      const appNum = 'APP-' + Date.now().toString().slice(-8);
+      document.getElementById('appNumber').textContent = appNum;
+      document.getElementById('bookingSuccess').classList.remove('hidden');
+      
+      // В реальном проекте — сохранение в БД
+      // Здесь просто показываем успех
+      this.reset();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

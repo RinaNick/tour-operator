@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель менеджера — TravelPro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">✈</div>
+        TravelPro
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="tours.html">Туры</a>
+        <a href="manager.html" class="active">Панель менеджера</a>
+        <a href="login.html">Выход</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="section-header">
+      <h1 class="page-title" style="margin:0;">Панель менеджера</h1>
+      <span class="chip">Менеджер: manager1</span>
+    </div>
+
+    <!-- Статистика -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value">12</div>
+        <div class="stat-label">Новых заявок</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">28</div>
+        <div class="stat-label">Подтверждено</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">15</div>
+        <div class="stat-label">Оплачено</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Отменено</div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2 class="section-title">Заявки на бронирование</h2>
+      <div style="display:flex; gap:0.5rem;">
+        <select id="statusFilter" class="form-control" style="width:auto;" onchange="filterApps()">
+          <option value="">Все статусы</option>
+          <option value="new">Новая</option>
+          <option value="confirmed">Подтверждена</option>
+          <option value="paid">Оплачена</option>
+          <option value="cancelled">Отменена</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="appsTable">
+        <thead>
+          <tr>
+            <th>№ заявки</th>
+            <th>Клиент</th>
+            <th>Тур</th>
+            <th>Участники</th>
+            <th>Дата выезда</th>
+            <th>Оплата</th>
+            <th>Статус</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="appsBody">
+          <!-- Данные из JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Модальное окно для изменения статуса (упрощённо через prompt) -->
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="border:none; padding-top:0;">
+      © 2026 TravelPro. Панель менеджера. Учебный проект.
+    </div>
+  </footer>
+
+  <script>
+    const applications = [
+      { id: 'APP-20261101', client: 'Иванов И.И.', tour: 'Мальдивы — Райский отдых', participants: 2, date: '2026-12-05', payment: 'Карта', status: 'new' },
+      { id: 'APP-20261028', client: 'Петрова А.С.', tour: 'Алтай — Горный треккинг', participants: 4, date: '2026-07-20', payment: 'Перевод', status: 'confirmed' },
+      { id: 'APP-20261025', client: 'Сидоров К.В.', tour: 'Стамбул + Каппадокия', participants: 2, date: '2026-05-25', payment: 'Карта', status: 'paid' },
+      { id: 'APP-20261022', client: 'Козлова М.А.', tour: 'Рим — Вечный город', participants: 3, date: '2026-04-15', payment: 'Наличные', status: 'new' },
+      { id: 'APP-20261018', client: 'Морозов Д.П.', tour: 'Хургада — All Inclusive', participants: 2, date: '2026-03-10', payment: 'Карта', status: 'cancelled' },
+      { id: 'APP-20261015', client: 'Васильева Е.Н.', tour: 'Тбилиси и Казбеги', participants: 5, date: '2026-06-12', payment: 'Перевод', status: 'confirmed' },
+      { id: 'APP-20261010', client: 'Николаев С.Р.', tour: 'Мальдивы — Райский отдых', participants: 2, date: '2026-12-20', payment: 'Карта', status: 'paid' },
+      { id: 'APP-20261005', client: 'Фёдорова О.И.', tour: 'Алтай — Горный треккинг', participants: 2, date: '2026-08-01', payment: 'Наличные', status: 'new' }
+    ];
+
+    const statusMap = {
+      new: { label: 'Новая', class: 'badge-new' },
+      confirmed: { label: 'Подтверждена', class: 'badge-confirmed' },
+      paid: { label: 'Оплачена', class: 'badge-paid' },
+      cancelled: { label: 'Отменена', class: 'badge-cancelled' }
+    };
+
+    function renderApps(list) {
+      const tbody = document.getElementById('appsBody');
+      tbody.innerHTML = list.map(app => `
+        <tr data-status="${app.status}">
+          <td><strong>${app.id}</strong></td>
+          <td>${app.client}</td>
+          <td>${app.tour}</td>
+          <td>${app.participants}</td>
+          <td>${app.date}</td>
+          <td>${app.payment}</td>
+          <td><span class="badge ${statusMap[app.status].class}">${statusMap[app.status].label}</span></td>
+          <td>
+            <button class="btn btn-sm btn-outline" onclick="changeStatus('${app.id}')">Изменить</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function filterApps() {
+      const status = document.getElementById('statusFilter').value;
+      const filtered = status ? applications.filter(a => a.status === status) : applications;
+      renderApps(filtered);
+    }
+
+    function changeStatus(id) {
+      const app = applications.find(a => a.id === id);
+      if (!app) return;
+      
+      const newStatus = prompt(
+        `Изменить статус заявки ${id}\nТекущий: ${statusMap[app.status].label}\n\nВведите новый статус:\nnew — Новая\nconfirmed — Подтверждена\npaid — Оплачена\ncancelled — Отменена`,
+        app.status
+      );
+      
+      if (newStatus && statusMap[newStatus]) {
+        app.status = newStatus;
+        filterApps();
+        alert(`Статус заявки ${id} изменён на «${statusMap[newStatus].label}»`);
+      }
+    }
+
+    renderApps(applications);
+  </script>
+</body>
+</html>

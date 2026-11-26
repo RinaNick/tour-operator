@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель администратора — TravelPro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">✈</div>
+        TravelPro
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="tours.html">Туры</a>
+        <a href="admin.html" class="active">Админ-панель</a>
+        <a href="login.html">Выход</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="section-header">
+      <h1 class="page-title" style="margin:0;">Панель администратора</h1>
+      <span class="chip">Администратор: admin</span>
+    </div>
+
+    <!-- Статистика -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value">6</div>
+        <div class="stat-label">Активных туров</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">47</div>
+        <div class="stat-label">Пользователей</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Менеджеров</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">58</div>
+        <div class="stat-label">Заявок всего</div>
+      </div>
+    </div>
+
+    <!-- Управление пользователями -->
+    <div class="section-header">
+      <h2 class="section-title">Управление пользователями</h2>
+      <button class="btn btn-primary btn-sm" onclick="alert('В реальной системе: форма добавления пользователя')">+ Добавить</button>
+    </div>
+
+    <div class="table-wrapper mb-3">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Логин</th>
+            <th>ФИО</th>
+            <th>Email</th>
+            <th>Роль</th>
+            <th>Статус</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>admin</td>
+            <td>Администратор Системы</td>
+            <td>admin@travelpro.ru</td>
+            <td><span class="badge badge-paid">Админ</span></td>
+            <td><span class="badge badge-confirmed">Активен</span></td>
+            <td><button class="btn btn-sm btn-outline" disabled>Редактировать</button></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>manager1</td>
+            <td>Смирнова Е.В.</td>
+            <td>manager1@travelpro.ru</td>
+            <td><span class="badge badge-new">Менеджер</span></td>
+            <td><span class="badge badge-confirmed">Активен</span></td>
+            <td><button class="btn btn-sm btn-outline" onclick="alert('Редактирование менеджера')">Редактировать</button></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>manager2</td>
+            <td>Кузнецов А.П.</td>
+            <td>manager2@travelpro.ru</td>
+            <td><span class="badge badge-new">Менеджер</span></td>
+            <td><span class="badge badge-confirmed">Активен</span></td>
+            <td><button class="btn btn-sm btn-outline" onclick="alert('Редактирование менеджера')">Редактировать</button></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>client01</td>
+            <td>Иванов Иван Иванович</td>
+            <td>ivanov@mail.ru</td>
+            <td><span class="badge badge-pending">Клиент</span></td>
+            <td><span class="badge badge-confirmed">Активен</span></td>
+            <td><button class="btn btn-sm btn-outline" onclick="alert('Редактирование клиента')">Редактировать</button></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>client02</td>
+            <td>Петрова Анна Сергеевна</td>
+            <td>petrova@gmail.com</td>
+            <td><span class="badge badge-pending">Клиент</span></td>
+            <td><span class="badge badge-confirmed">Активен</span></td>
+            <td><button class="btn btn-sm btn-outline" onclick="alert('Редактирование клиента')">Редактировать</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Управление турами -->
+    <div class="section-header">
+      <h2 class="section-title">Управление турпакетами</h2>
+      <button class="btn btn-primary btn-sm" onclick="alert('В реальной системе: форма добавления тура')">+ Добавить тур</button>
+    </div>
+
+    <div class="table-wrapper mb-3">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Направление</th>
+            <th>Длительность</th>
+            <th>Цена от</th>
+            <th>Статус</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Мальдивы — Райский отдых</td>
+            <td>Мальдивы</td>
+            <td>7–14 дней</td>
+            <td>189 000 ₽</td>
+            <td><span class="badge badge-confirmed">Активен</span></td>
+            <td>
+              <button class="btn btn-sm btn-outline" onclick="alert('Редактирование тура')">Изменить</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td>Алтай — Горный треккинг</td>
+            <td>Россия, Алтай</td>
+            <td>8 дней</td>
+            <td>45 000 ₽</td>
+            <td><span class="badge badge-confirmed">Активен</span></td>
+            <td>
+              <button class="btn btn-sm btn-outline" onclick="alert('Редактирование тура')">Изменить</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>3</td>
+            <td>Стамбул + Каппадокия</td>
+            <td>Турция</td>
+            <td>9 дней</td>
+            <td>78 000 ₽</td>
+            <td><span class="badge badge-confirmed">Активен</span></td>
+            <td>
+              <button class="btn btn-sm btn-outline" onclick="alert('Редактирование тура')">Изменить</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>4</td>
+            <td>Рим — Вечный город</td>
+            <td>Италия</td>
+            <td>7 дней</td>
+            <td>92 000 ₽</td>
+            <td><span class="badge badge-confirmed">Активен</span></td>
+            <td>
+              <button class="btn btn-sm btn-outline" onclick="alert('Редактирование тура')">Изменить</button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>5</td>
+            <td>Хургада — All Inclusive</td>
+            <td>Египет</td>
+            <td>11 дней</td>
+            <td>65 000 ₽</td>
+            <td><span class="badge badge-pending">Черновик</span></td>
+            <td>
+              <button class="btn btn-sm btn-outline" onclick="alert('Редактирование тура')">Изменить</button>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Статистика заявок -->
+    <div class="section-header">
+      <h2 class="section-title">Статистика заявок и продаж</h2>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">По статусам</h3>
+          <ul style="list-style:none; margin-top:1rem;">
+            <li style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid var(--border);">
+              <span>Новые</span> <strong>12</strong>
+            </li>
+            <li style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid var(--border);">
+              <span>Подтверждённые</span> <strong>28</strong>
+            </li>
+            <li style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid var(--border);">
+              <span>Оплаченные</span> <strong>15</strong>
+            </li>
+            <li style="display:flex; justify-content:space-between; padding:0.5rem 0;">
+              <span>Отменённые</span> <strong>3</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Топ направлений</h3>
+          <ul style="list-style:none; margin-top:1rem;">
+            <li style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid var(--border);">
+              <span>Мальдивы</span> <strong>18 заявок</strong>
+            </li>
+            <li style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid var(--border);">
+              <span>Турция</span> <strong>14 заявок</strong>
+            </li>
+            <li style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid var(--border);">
+              <span>Алтай</span> <strong>11 заявок</strong>
+            </li>
+            <li style="display:flex; justify-content:space-between; padding:0.5rem 0;">
+              <span>Египет</span> <strong>9 заявок</strong>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="border:none; padding-top:0;">
+      © 2026 TravelPro. Панель администратора. Учебный проект.
+    </div>
+  </footer>
+</body>
+</html>

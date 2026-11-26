@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог туров — TravelPro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">✈</div>
+        TravelPro
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="tours.html" class="active">Туры</a>
+        <a href="booking.html">Бронирование</a>
+        <a href="login.html">Вход</a>
+        <a href="register.html" class="btn-nav">Регистрация</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <h1 class="page-title">Каталог турпакетов</h1>
+
+    <!-- Фильтры -->
+    <div class="filters">
+      <div class="filter-group">
+        <label for="filterDirection">Направление</label>
+        <select id="filterDirection" class="form-control">
+          <option value="">Все направления</option>
+          <option value="maldives">Мальдивы</option>
+          <option value="altai">Алтай</option>
+          <option value="turkey">Турция</option>
+          <option value="italy">Италия</option>
+          <option value="egypt">Египет</option>
+          <option value="georgia">Грузия</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterPrice">Стоимость до</label>
+        <select id="filterPrice" class="form-control">
+          <option value="">Любая</option>
+          <option value="50000">до 50 000 ₽</option>
+          <option value="100000">до 100 000 ₽</option>
+          <option value="150000">до 150 000 ₽</option>
+          <option value="200000">до 200 000 ₽</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterDuration">Длительность</label>
+        <select id="filterDuration" class="form-control">
+          <option value="">Любая</option>
+          <option value="7">до 7 дней</option>
+          <option value="10">до 10 дней</option>
+          <option value="14">до 14 дней</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterDate">Дата выезда от</label>
+        <input type="date" id="filterDate" class="form-control">
+      </div>
+      <button class="btn btn-primary" onclick="applyFilters()">Применить</button>
+    </div>
+
+    <div class="grid grid-3" id="toursGrid">
+      <!-- Туры будут загружены из JS -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h4>TravelPro</h4>
+        <p style="font-size:0.9rem; opacity:0.8;">Ваш надёжный партнёр в мире путешествий.</p>
+      </div>
+
+      <div>
+        <h4>Навигация</h4>
+        <a href="tours.html">Каталог туров</a>
+        <a href="booking.html">Бронирование</a>
+        <a href="login.html">Личный кабинет</a>
+      </div>
+
+      <div>
+        <h4>Для сотрудников</h4>
+        <a href="manager.html">Панель менеджера</a>
+        <a href="admin.html">Панель администратора</a>
+      </div>
+      
+      <div>
+        <h4>Контакты</h4>
+        <a href="tel:+78001234567">8 (800) 123-45-67</a>
+        <a href="mailto:info@travelpro.ru">info@travelpro.ru</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 TravelPro. Учебный проект.
+    </div>
+  </footer>
+
+  <script>
+    const tours = [
+      {
+        id: 1,
+        title: 'Мальдивы — Райский отдых',
+        direction: 'maldives',
+        location: 'Мальдивы',
+        duration: 10,
+        price: 189000,
+        rating: 4.9,
+        description: 'Бунгало на воде, снорклинг, все включено. Идеально для медового месяца.',
+        icon: '🏖',
+        image: 'images/maldives.webp',
+        dates: '2026-12-01'
+      },
+      {
+        id: 2,
+        title: 'Алтай — Горный треккинг',
+        direction: 'altai',
+        location: 'Россия, Алтай',
+        duration: 8,
+        price: 45000,
+        rating: 4.8,
+        description: 'Активный отдых: перевалы, озёра, ночёвки в кемпингах. Для любителей природы.',
+        icon: '🏔',
+        image: 'images/altai.webp',
+        dates: '2026-07-15'
+      },
+      {
+        id: 3,
+        title: 'Стамбул + Каппадокия',
+        direction: 'turkey',
+        location: 'Турция',
+        duration: 9,
+        price: 78000,
+        rating: 4.7,
+        description: 'История, бани, воздушные шары и вкуснейшая кухня. Групповой тур с гидом.',
+        icon: '🕌',
+        image: 'images/turkey.webp',
+        dates: '2026-05-20'
+      },
+      {
+        id: 4,
+        title: 'Рим — Вечный город',
+        direction: 'italy',
+        location: 'Италия, Рим',
+        duration: 7,
+        price: 92000,
+        rating: 4.8,
+        description: 'Колизей, Ватикан, итальянская кухня. Экскурсии и свободное время.',
+        icon: '🏛',
+        image: 'images/rome.webp',
+        dates: '2026-04-10'
+      },
+      {
+        id: 5,
+        title: 'Хургада — All Inclusive',
+        direction: 'egypt',
+        location: 'Египет, Хургада',
+        duration: 11,
+        price: 65000,
+        rating: 4.6,
+        description: 'Пляж, дайвинг, развлечения. Отель 5★ с системой «всё включено».',
+        icon: '🌅',
+        image: 'images/egypt.webp',
+        dates: '2026-03-01'
+      },
+      {
+        id: 6,
+        title: 'Тбилиси и Казбеги',
+        direction: 'georgia',
+        location: 'Грузия',
+        duration: 6,
+        price: 52000,
+        rating: 4.9,
+        description: 'Горы, вино, гостеприимство. Гастрономический и культурный тур.',
+        icon: '🍷',
+        image: 'images/geotgia.webp',
+        dates: '2026-06-05'
+      }
+    ];
+
+    function renderTours(list) {
+      const grid = document.getElementById('toursGrid');
+      if (list.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:2rem;">Туры не найдены. Измените параметры фильтра.</p>';
+        return;
+      }
+      grid.innerHTML = list.map(t => `
+        <article class="card" data-direction="${t.direction}" data-price="${t.price}" data-duration="${t.duration}">
+          
+          <div class="card-img">
+            <img src="${t.image}" alt="${t.title}">
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">${t.title}</h3>
+            <div class="card-meta">
+              <span>📍 ${t.location}</span>
+              <span>📅 ${t.duration} дней</span>
+              <span>⭐ ${t.rating}</span>
+            </div>
+
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.75rem;">${t.description}</p>
+            <div class="card-price">от ${t.price.toLocaleString('ru-RU')} ₽ <small>/ чел.</small></div>
+            <a href="booking.html?tour=${t.id}" class="btn btn-primary btn-block mt-1">Забронировать</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function applyFilters() {
+      const dir = document.getElementById('filterDirection').value;
+      const price = document.getElementById('filterPrice').value;
+      const duration = document.getElementById('filterDuration').value;
+      // дата пока не фильтруем строго
+
+      let filtered = tours.filter(t => {
+        if (dir && t.direction !== dir) return false;
+        if (price && t.price > parseInt(price)) return false;
+        if (duration && t.duration > parseInt(duration)) return false;
+        return true;
+      });
+      renderTours(filtered);
+    }
+
+    // Инициализация
+    renderTours(tours);
+  </script>
+</body>
+</html>
